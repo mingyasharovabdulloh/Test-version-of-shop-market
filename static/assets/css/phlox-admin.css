@@ -1,0 +1,336 @@
+/* ==========================================================================
+   PHLOX — Django admin theme (do'kon dizayniga mos)
+   Ranglar va shriftlar static/assets/css/style.css bilan bir xil.
+   ========================================================================== */
+
+/* ---- 1. Ranglar (light) -------------------------------------------------- */
+html[data-theme="light"],
+:root {
+  --brand: #7c3aed;
+  --brand-2: #ec4899;
+  --brand-soft: #f1eafe;
+  --grad: linear-gradient(135deg, #7c3aed 0%, #c13cd6 55%, #ec4899 100%);
+
+  --primary: #7c3aed;
+  --secondary: #7c3aed;
+  --accent: #fff;
+  --primary-fg: #fff;
+
+  --body-fg: #2b2740;
+  --body-bg: #f8f6fc;
+  --body-quiet-color: #8a8699;
+  --body-medium-color: #4a4658;
+  --body-loud-color: #15121f;
+
+  --header-color: #fff;
+  --header-branding-color: #fff;
+  --header-bg: #14111f;
+  --header-link-color: #fff;
+
+  --breadcrumbs-fg: #b9b3cc;
+  --breadcrumbs-link-fg: #fff;
+  --breadcrumbs-bg: #1e1a2e;
+
+  --link-fg: #7c3aed;
+  --link-hover-color: #ec4899;
+  --link-selected-fg: #7c3aed;
+
+  --hairline-color: #e9e5f2;
+  --border-color: #ddd6ee;
+
+  --error-fg: #e11d48;
+  --message-success-bg: #e8f8ee;
+  --message-warning-bg: #fff6e0;
+  --message-error-bg: #ffe9ee;
+
+  --darkened-bg: #f4f0fb;
+  --selected-bg: #efe8fc;
+  --selected-row: #f6f0ff;
+
+  --button-fg: #fff;
+  --button-bg: #7c3aed;
+  --button-hover-bg: #6429cf;
+  --default-button-bg: #7c3aed;
+  --default-button-hover-bg: #6429cf;
+  --close-button-bg: #6b6680;
+  --close-button-hover-bg: #3d3950;
+  --delete-button-bg: #e11d48;
+  --delete-button-hover-bg: #be123c;
+
+  --object-tools-fg: #fff;
+  --object-tools-bg: #14111f;
+  --object-tools-hover-bg: #7c3aed;
+
+  --phlox-card: #fff;
+  --phlox-shadow: 0 2px 10px rgba(40, 20, 90, .06);
+  --phlox-shadow-lg: 0 12px 34px rgba(40, 20, 90, .12);
+
+  --font-family-primary: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --phlox-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+/* ---- 2. Ranglar (dark) --------------------------------------------------- */
+html[data-theme="dark"] {
+  --brand-soft: #2a2145;
+  --primary: #a78bfa;
+  --secondary: #7c3aed;
+  --body-fg: #e9e6f3;
+  --body-bg: #100d1a;
+  --body-quiet-color: #a49fb8;
+  --body-medium-color: #cfcbe0;
+  --body-loud-color: #fff;
+  --header-bg: #0a0812;
+  --breadcrumbs-bg: #1a1530;
+  --link-fg: #b79cff;
+  --link-hover-color: #f472b6;
+  --link-selected-fg: #b79cff;
+  --hairline-color: #2a2540;
+  --border-color: #3a3456;
+  --darkened-bg: #1a1530;
+  --selected-bg: #241d3d;
+  --selected-row: #241d3d;
+  --message-success-bg: #12351f;
+  --message-warning-bg: #3a2a08;
+  --message-error-bg: #3d1020;
+  --phlox-card: #19142b;
+  --phlox-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+  --phlox-shadow-lg: 0 12px 34px rgba(0, 0, 0, .5);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --brand-soft: #2a2145;
+    --primary: #a78bfa;
+    --body-fg: #e9e6f3;
+    --body-bg: #100d1a;
+    --body-quiet-color: #a49fb8;
+    --body-medium-color: #cfcbe0;
+    --body-loud-color: #fff;
+    --header-bg: #0a0812;
+    --breadcrumbs-bg: #1a1530;
+    --link-fg: #b79cff;
+    --link-hover-color: #f472b6;
+    --link-selected-fg: #b79cff;
+    --hairline-color: #2a2540;
+    --border-color: #3a3456;
+    --darkened-bg: #1a1530;
+    --selected-bg: #241d3d;
+    --selected-row: #241d3d;
+    --message-success-bg: #12351f;
+    --message-warning-bg: #3a2a08;
+    --message-error-bg: #3d1020;
+    --phlox-card: #19142b;
+    --phlox-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+    --phlox-shadow-lg: 0 12px 34px rgba(0, 0, 0, .5);
+  }
+}
+
+/* ---- 3. Umumiy ----------------------------------------------------------- */
+body { font-family: var(--font-family-primary); background: var(--body-bg); color: var(--body-fg); font-size: 14.5px; }
+h1, h2, h3, h4, h5 { font-family: var(--phlox-display); letter-spacing: -.02em; }
+h1 { font-size: 1.7rem; font-weight: 800; color: var(--body-loud-color); margin: 0 0 22px; }
+h2 { font-weight: 700; }
+a:link, a:visited { color: var(--link-fg); }
+a:hover { color: var(--link-hover-color); }
+::selection { background: var(--brand); color: #fff; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* ---- 4. Yuqori panel ----------------------------------------------------- */
+#header {
+  background: var(--header-bg);
+  padding: 0 28px;
+  height: 64px;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+  border-image: var(--grad) 1;
+}
+#branding h1, #site-name { margin: 0; }
+#site-name a { display: inline-flex; align-items: center; gap: 10px; color: #fff !important; text-decoration: none; }
+.phlox-logo {
+  width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
+  background: var(--grad); color: #fff; font-family: var(--phlox-display); font-weight: 800; font-size: 1.1rem;
+  box-shadow: 0 6px 16px rgba(124, 58, 237, .45);
+}
+.phlox-name { font-family: var(--phlox-display); font-weight: 800; font-size: 1.25rem; letter-spacing: .04em; }
+.phlox-tag {
+  font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #e4dcff;
+}
+#user-tools { font-size: .82rem; color: #b9b3cc; text-transform: none; letter-spacing: 0; }
+#user-tools a, #user-tools button { color: #fff !important; border-bottom: 0 !important; font-weight: 600; opacity: .9; }
+#user-tools a:hover, #user-tools button:hover { color: #f0abfc !important; opacity: 1; }
+.phlox-view-site {
+  display: inline-block; margin-left: 18px; padding: 7px 16px; border-radius: 999px;
+  background: rgba(255, 255, 255, .1); color: #fff !important; font-size: .8rem; font-weight: 700; text-decoration: none;
+  transition: background .2s;
+}
+.phlox-view-site:hover { background: var(--grad); }
+
+div.breadcrumbs { padding: 12px 28px; font-size: .82rem; background: var(--breadcrumbs-bg); color: var(--breadcrumbs-fg); border: 0; }
+
+/* ---- 5. Bosh sahifadagi statistika --------------------------------------- */
+.phlox-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 16px; margin: 0 0 28px; }
+.phlox-stat {
+  position: relative; display: flex; flex-direction: column; gap: 2px;
+  padding: 18px 20px; border-radius: 18px; background: var(--phlox-card);
+  border: 1px solid var(--hairline-color); box-shadow: var(--phlox-shadow);
+  text-decoration: none; transition: transform .25s, box-shadow .25s;
+}
+.phlox-stat:hover { transform: translateY(-3px); box-shadow: var(--phlox-shadow-lg); }
+.phlox-stat-icon { font-size: 1.3rem; }
+.phlox-stat-value { font-family: var(--phlox-display); font-weight: 800; font-size: 2rem; line-height: 1.1; color: var(--body-loud-color); }
+.phlox-stat-label { font-size: .8rem; font-weight: 600; color: var(--body-quiet-color); }
+.phlox-stat:first-child .phlox-stat-value {
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---- 6. Modullar (jadval kartochkalari) ---------------------------------- */
+#content { padding: 28px; }
+.module {
+  background: var(--phlox-card); border: 1px solid var(--hairline-color);
+  border-radius: 18px; box-shadow: var(--phlox-shadow); overflow: hidden; margin-bottom: 24px;
+}
+.module h2, .module caption, .inline-group .tabular caption.inline-related-heading {
+  background: var(--header-bg); color: #fff; font-family: var(--phlox-display);
+  font-size: .95rem; font-weight: 700; letter-spacing: .02em; padding: 13px 18px; text-transform: none;
+}
+.module h2 a, .module caption a { color: #fff !important; }
+.module h3 { margin: 0; }
+.dashboard .module table th { font-weight: 600; }
+.dashboard .module table th a { color: var(--body-loud-color); font-weight: 700; }
+.module td, .module th { padding: 11px 18px; border-bottom: 1px solid var(--hairline-color); }
+.module tr:last-child td, .module tr:last-child th { border-bottom: 0; }
+.module td a.addlink, .module td a.changelink, .addlink, .changelink {
+  color: var(--brand); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em;
+}
+.module .addlink, .module .changelink { background-image: none !important; padding-left: 0 !important; }
+.module .addlink::before { content: "＋ "; }
+.module .changelink::before { content: "✎ "; }
+
+/* O'ng panel: oxirgi amallar */
+#content-related .module { background: var(--phlox-card); }
+.actionlist li { border-color: var(--hairline-color); }
+
+/* ---- 7. Ro'yxat sahifalari (changelist) ---------------------------------- */
+#changelist .results { border-radius: 18px; overflow: hidden; border: 1px solid var(--hairline-color); box-shadow: var(--phlox-shadow); background: var(--phlox-card); }
+#changelist table { border: 0; width: 100%; }
+#changelist table thead th {
+  background: var(--darkened-bg); color: var(--body-medium-color); border-bottom: 1px solid var(--border-color);
+  font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; padding: 12px 14px;
+}
+#changelist table thead th a { color: var(--body-medium-color) !important; }
+#changelist table thead th.sorted { background: var(--brand-soft); }
+#changelist table tbody td, #changelist table tbody th { padding: 12px 14px; border-bottom: 1px solid var(--hairline-color); vertical-align: middle; }
+#changelist table tbody tr:hover { background: var(--selected-row); }
+#changelist table tbody tr.selected { background: var(--selected-bg); }
+#changelist table tbody th a { font-weight: 700; }
+#changelist-filter {
+  background: var(--phlox-card); border: 1px solid var(--hairline-color); border-radius: 18px;
+  box-shadow: var(--phlox-shadow); overflow: hidden; min-width: 230px;
+}
+#changelist-filter h2 { background: var(--header-bg); color: #fff; font-size: .85rem; padding: 12px 16px; }
+#changelist-filter h3 { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--body-quiet-color); padding: 12px 16px 4px; }
+#changelist-filter li a { padding: 5px 16px; display: block; border-radius: 0; }
+#changelist-filter li.selected { border-left: 3px solid var(--brand); background: var(--brand-soft); }
+#changelist-filter li.selected a { color: var(--brand) !important; font-weight: 700; }
+#toolbar { padding: 14px 16px; background: var(--phlox-card); border: 1px solid var(--hairline-color); border-radius: 16px; margin-bottom: 16px; }
+#changelist .actions { background: var(--darkened-bg); border-radius: 14px; border: 0; padding: 10px 14px; margin-bottom: 12px; }
+.paginator { padding: 14px 4px; font-size: .85rem; }
+.paginator a:link, .paginator a:visited { background: var(--brand); border-radius: 8px; padding: 3px 9px; }
+.paginator .this-page { background: var(--grad); color: #fff; border-radius: 8px; padding: 3px 9px; }
+
+/* ---- 8. Formalar --------------------------------------------------------- */
+fieldset.module { border-radius: 18px; }
+.form-row { padding: 14px 18px; border-bottom: 1px solid var(--hairline-color); }
+.form-row label, .aligned label { font-weight: 600; color: var(--body-medium-color); }
+input[type=text], input[type=password], input[type=email], input[type=url], input[type=number],
+input[type=tel], input[type=date], input[type=time], input[type=file], textarea, select,
+.vTextField, .vLargeTextField {
+  border: 1.5px solid var(--border-color); border-radius: 12px; padding: 9px 13px;
+  background: var(--phlox-card); color: var(--body-fg); font-family: inherit; font-size: .92rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--brand) !important; box-shadow: 0 0 0 4px rgba(124, 58, 237, .14); outline: 0;
+}
+select { padding-right: 30px; }
+.errornote { border-radius: 14px; background: var(--message-error-bg); border: 1px solid rgba(225, 29, 72, .3); color: var(--error-fg); padding: 12px 16px; }
+.errorlist li { background: var(--message-error-bg); border-radius: 10px; }
+.help, p.help, form .aligned p.help { color: var(--body-quiet-color); font-size: .8rem; }
+
+/* ---- 9. Tugmalar --------------------------------------------------------- */
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+  background: var(--brand); border: 0; border-radius: 999px; padding: 10px 22px; font-weight: 700;
+  font-family: inherit; font-size: .88rem; color: #fff; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s;
+}
+.button:hover, input[type=submit]:hover, input[type=button]:hover { background: var(--button-hover-bg); transform: translateY(-1px); }
+.button.default, input[type=submit].default, .submit-row input.default {
+  background: var(--grad); box-shadow: 0 8px 20px rgba(124, 58, 237, .3);
+}
+.button.default:hover, input[type=submit].default:hover { background: var(--grad); box-shadow: 0 12px 26px rgba(124, 58, 237, .42); }
+.submit-row { background: var(--phlox-card); border: 1px solid var(--hairline-color); border-radius: 18px; padding: 14px 18px; box-shadow: var(--phlox-shadow); }
+.submit-row a.deletelink, .submit-row .deletelink { background: var(--delete-button-bg); border-radius: 999px; padding: 10px 22px; }
+.submit-row a.closelink { background: var(--close-button-bg); border-radius: 999px; }
+.object-tools a { border-radius: 999px; padding: 8px 18px; font-weight: 700; font-size: .78rem; background: var(--object-tools-bg); }
+.object-tools a:hover { background: var(--grad); }
+.object-tools a, .object-tools a:link, .object-tools a:visited { color: #fff !important; }
+.object-tools a.addlink { background: var(--grad); padding-left: 18px; background-image: var(--grad) !important; }
+
+/* ---- 10. Xabarlar --------------------------------------------------------- */
+ul.messagelist li { border-radius: 14px; margin: 0 0 12px; padding: 13px 18px 13px 48px; font-weight: 600; border: 1px solid var(--hairline-color); background-position: 16px 50%; }
+
+/* ---- 11. Chap menyu ------------------------------------------------------- */
+#nav-sidebar { background: var(--phlox-card); border-right: 1px solid var(--hairline-color); }
+#nav-sidebar .module { box-shadow: none; border: 0; border-radius: 0; margin: 0; }
+#nav-sidebar .module caption, #nav-sidebar .module h2 { background: transparent; color: var(--body-quiet-color); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; padding: 14px 14px 6px; }
+#nav-sidebar .module caption a { color: var(--body-quiet-color) !important; }
+#nav-sidebar .module th, #nav-sidebar .module td { border: 0; padding: 7px 14px; }
+#nav-sidebar .current-model, #nav-sidebar .current-app .section:link { background: var(--brand-soft); }
+#nav-sidebar .current-model a { color: var(--brand) !important; font-weight: 700; }
+#nav-filter { border-radius: 12px; margin: 10px; width: calc(100% - 20px); }
+.toggle-nav-sidebar { background: var(--phlox-card); border-right: 1px solid var(--hairline-color); }
+
+/* ---- 12. Kirish sahifasi -------------------------------------------------- */
+body.login { background: radial-gradient(1100px 600px at 20% -10%, rgba(124, 58, 237, .28), transparent 60%),
+  radial-gradient(900px 500px at 100% 110%, rgba(236, 72, 153, .22), transparent 60%), var(--body-bg); }
+.login #header { justify-content: center; background: transparent; border: 0; height: auto; padding: 36px 0 8px; }
+.login #site-name a { color: var(--body-loud-color) !important; }
+.login .phlox-tag { background: var(--brand-soft); color: var(--brand); }
+.login #container { background: var(--phlox-card); border: 1px solid var(--hairline-color); border-radius: 26px; box-shadow: var(--phlox-shadow-lg); width: 26em; overflow: hidden; }
+.login #content { padding: 24px 28px 30px; }
+.login .form-row { padding: 8px 0; border: 0; }
+.login .form-row label { display: block; margin-bottom: 6px; }
+.login .form-row input { width: 100%; }
+.login .submit-row { border: 0; box-shadow: none; padding: 12px 0 0; background: transparent; }
+.login .submit-row input { width: 100%; padding: 13px; }
+.login .phlox-view-site { display: none; }
+
+/* ---- 13. Inline jadvallar, kalendar, ixcham tuzatishlar ------------------- */
+.inline-group { border-radius: 18px; overflow: hidden; border: 1px solid var(--hairline-color); box-shadow: var(--phlox-shadow); background: var(--phlox-card); }
+.inline-group .tabular td, .inline-group .tabular th { padding: 10px 12px; }
+.inline-group thead th { background: var(--darkened-bg); color: var(--body-medium-color); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+.calendar caption, .calendarbox h2 { background: var(--header-bg); color: #fff; }
+.selector-chosen h2, .selector h2 { background: var(--header-bg); }
+.colM .module { box-shadow: var(--phlox-shadow); }
+.theme-toggle svg { color: #fff; }
+
+@media (max-width: 767px) {
+  #header { padding: 0 14px; height: auto; min-height: 58px; flex-wrap: wrap; }
+  #content { padding: 16px; }
+  .phlox-view-site { display: none; }
+  .phlox-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- 14. Tuzatishlar: jadval ichidagi maydonlar, select, tugmalar ---------- */
+#changelist .results { overflow-x: auto; }
+#changelist table input[type=text], #changelist table input[type=number] { width: 100px; padding: 6px 10px; }
+#changelist table select { height: auto; min-width: 128px; padding: 7px 30px 7px 12px; line-height: 1.4; }
+#changelist table tbody th a, #changelist table tbody td a { white-space: nowrap; }
+#changelist table tbody td.field-name a, #changelist table tbody th.field-name a { white-space: normal; }
+.theme-toggle { background: transparent !important; border: 0; }
+#content-related { background: transparent; }
+#content-related .module { margin-bottom: 18px; }
+.related-widget-wrapper select { min-width: 160px; }
+
+/* select (hamma joyda): matn kesilib qolmasligi uchun */
+select { height: auto; line-height: 1.4; padding: 8px 32px 8px 12px; min-height: 40px; }

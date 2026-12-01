@@ -1,0 +1,641 @@
+{% extends "base.html" %}
+{% load l10n %}
+
+{% block title %}
+{{ product.name|default:"Product details" }} — PHLOX
+{% endblock %}
+
+
+{% block page_head %}
+<div class="container">
+    <div class="page-head">
+        <h1>Product details</h1>
+
+        <ul class="crumbs">
+            <li>
+                <a href="{% url 'home' %}">Home</a>
+            </li>
+
+            <li>
+                <a href="{% url 'shop' %}">Shop</a>
+            </li>
+
+            <li data-bind="crumb">
+                {{ product.name|default:"Product details" }}
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container page-body">
+
+    <div
+            data-product-page
+            {% if product %}
+            data-id="product-{{ product.pk|unlocalize }}"
+            data-product-url="{% url 'product_detail' product.slug %}"
+            {% else %}
+            data-demo="true"
+            {% endif %}
+            data-name="{{ product.name }}"
+            data-price="{{ product.price|unlocalize }}"
+            data-image="{% if product.image %}{{ product.image.url }}{% endif %}"
+            data-category="{{ product.category.name }}"
+            data-stock="{{ product.stock|unlocalize }}"
+            data-rating="{{ product.average_rating|default_if_none:0|floatformat:'1u' }}"
+    >
+
+        <!-- PRODUCT MAIN SECTION -->
+
+        <div class="pd">
+
+            <!-- PRODUCT GALLERY -->
+
+            <div class="gallery">
+
+                <div class="g-main" id="g-main">
+
+                    <img
+                            id="g-main-img"
+                            data-gallery-img
+                            {% if product.image %}src="{{ product.image.url }}"{% endif %}
+                            alt="{{ product.name }}"
+                    >
+
+                </div>
+
+
+                <!-- GALLERY THUMBNAILS -->
+
+                <div class="g-thumbs">
+
+                    <!-- Main image thumbnail -->
+
+                    {% if product.image or not product %}
+                    <button
+                            type="button"
+                            class="g-thumb active"
+                            aria-label="Main product image"
+                    >
+                        <img
+                                data-gallery-img
+                                {% if product.image %}src="{{ product.image.url }}"{% endif %}
+                                alt="{{ product.name }}"
+                        >
+                    </button>
+                    {% endif %}
+
+
+                    <!-- Additional images -->
+
+                    {% for image in product.images.all %}
+                    {% if image.image %}
+                    <button
+                            type="button"
+                            class="g-thumb"
+                            aria-label="Photo {{ forloop.counter }}"
+                    >
+
+                        <img
+                                data-gallery-img
+                                src="{{ image.image.url }}"
+                                alt="{{ image.alt_text|default:product.name }}"
+                                loading="lazy"
+                        >
+
+                    </button>
+                    {% endif %}
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT INFORMATION -->
+
+            <div class="pd-info">
+
+                <!-- CATEGORY -->
+
+                <span
+                        class="eyebrow"
+                        data-bind="category"
+                >
+                    {{ product.category.name }}
+                </span>
+
+
+                <!-- PRODUCT NAME -->
+
+                <h1 data-bind="name">
+                    {{ product.name }}
+                </h1>
+
+
+                <!-- PRODUCT RATING -->
+
+                <div class="pd-rating">
+
+                    <span class="stars" data-bind="stars">
+                        {% for star in "12345" %}
+                            {% if forloop.counter <= product.average_rating %}
+                                ★
+                            {% else %}
+                                ☆
+                            {% endif %}
+                        {% endfor %}
+                    </span>
+
+                    <b data-bind="rating">
+                        {{ product.average_rating|default_if_none:0|floatformat:1 }}
+                    </b>
+
+                    <span class="text-muted"{% if not product %} hidden{% endif %}>
+                        · {{ product.total_reviews }} reviews
+                    </span>
+
+                </div>
+
+
+                <!-- PRODUCT PRICE -->
+
+                <div class="pd-price">
+
+                    <b data-bind="price">
+                        ${{ product.price }}
+                    </b>
+
+
+                    {% if not product or product.discount_percent > 0 %}
+
+                    <s data-bind="old"{% if not product %} hidden{% endif %}>
+                        ${{ product.old_price }}
+                    </s>
+
+                    <span
+                            class="save"
+                            data-bind="save"
+                            {% if not product %}hidden{% endif %}
+                    >
+                        Save {{ product.discount_percent }}%
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- PRODUCT DESCRIPTION -->
+
+                <p
+                        class="pd-desc"
+                        data-bind="description"
+                >
+                    {{ product.description|truncatewords:40 }}
+                </p>
+
+
+                <!-- PRODUCT FEATURES -->
+
+                {% if product.features.all %}
+
+                <ul class="pd-points">
+
+                    {% for feature in product.features.all %}
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        {{ feature.text }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+                {% endif %}
+
+
+                <!-- STOCK STATUS -->
+
+                {% if product.stock > 0 %}
+
+                <span
+                        class="stock-line"
+                        data-bind="stock"
+                >
+                    {{ product.stock }} in stock
+                </span>
+
+                {% else %}
+
+                <span
+                        class="stock-line text-danger"
+                        data-bind="stock"
+                >
+                    Out of stock
+                </span>
+
+                {% endif %}
+
+
+                <!-- BUY SECTION -->
+
+                <div class="buy-row" id="buy-row">
+
+                    <!-- QUANTITY -->
+
+                    <div class="qty lg">
+
+                        <button
+                                type="button"
+                                id="pd-minus"
+                                aria-label="Decrease"
+                                {% if not product.is_in_stock %}disabled{% endif %}
+                        >
+                            −
+                        </button>
+
+                        <input
+                                id="pd-qty"
+                                type="number"
+                                value="1"
+                                min="1"
+                                max="{{ product.stock }}"
+                                aria-label="Quantity"
+                                {% if not product.is_in_stock %}disabled{% endif %}
+                        >
+
+                        <button
+                                type="button"
+                                id="pd-plus"
+                                aria-label="Increase"
+                                {% if not product.is_in_stock %}disabled{% endif %}
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+
+                    <!-- ADD TO CART -->
+
+                    <button
+                            type="button"
+                            class="btn-brand"
+                            data-add-to-cart
+                            data-product-id="{{ product.id }}"
+                            {% if not product.is_in_stock %}disabled{% endif %}
+                    >
+
+                        <i class="bi bi-bag-plus"></i>
+
+                        <span data-bind="buy-label">{% if product.is_in_stock %}Add to bag{% else %}Sold out{% endif %}</span>
+
+                    </button>
+
+
+                    <!-- WISHLIST -->
+
+                    <button
+                            type="button"
+                            class="wish-btn"
+                            data-wish-btn
+                            data-product-id="{{ product.id }}"
+                            aria-label="Add to wishlist"
+                    >
+
+                        <i class="bi bi-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- DELIVERY INFORMATION -->
+
+                <div class="assure">
+
+                    <div>
+                        <i class="bi bi-truck"></i>
+                        Free delivery over $500
+                    </div>
+
+                    <div>
+                        <i class="bi bi-arrow-repeat"></i>
+                        30-day returns
+                    </div>
+
+                    <div>
+                        <i class="bi bi-shield-check"></i>
+                        {% if product %}{{ product.warranty_months }}{% else %}24{% endif %}-month warranty
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT DETAILS TABS -->
+
+        <div class="tabs-wrap">
+
+            <!-- TAB NAVIGATION -->
+
+            <div class="tab-nav" role="tablist">
+
+                <button
+                        type="button"
+                        class="active"
+                        data-tab="tab-desc"
+                        role="tab"
+                        aria-selected="true"
+                >
+                    Description
+                </button>
+
+
+                <button
+                        type="button"
+                        data-tab="tab-specs"
+                        role="tab"
+                        aria-selected="false"
+                >
+                    Specifications
+                </button>
+
+
+                <button
+                        type="button"
+                        data-tab="tab-reviews"
+                        role="tab"
+                        aria-selected="false"
+                >
+                    Reviews ({{ product.total_reviews|default:0 }})
+                </button>
+
+            </div>
+
+
+            <!-- DESCRIPTION TAB -->
+
+            <div
+                    class="tab-pane active"
+                    id="tab-desc"
+            >
+
+                <div
+                        class="prose"
+                        style="margin:0"
+                        {% if not product %}data-bind="description"{% endif %}
+                >
+
+                    {{ product.description|linebreaks }}
+
+                </div>
+
+            </div>
+
+
+            <!-- SPECIFICATIONS TAB -->
+
+            <div
+                    class="tab-pane"
+                    id="tab-specs"
+            >
+
+                {% if product.specifications.all %}
+
+                <table class="spec-table">
+
+                    {% for spec in product.specifications.all %}
+
+                    <tr>
+
+                        <td>
+                            {{ spec.name }}
+                        </td>
+
+                        <td>
+                            {{ spec.value }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+                {% else %}
+
+                <p class="text-muted">
+                    No specifications available.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- REVIEWS TAB -->
+
+            <div
+                    class="tab-pane"
+                    id="tab-reviews"
+            >
+
+                <div class="reviews">
+
+                    {% for review in product.reviews.all %}
+
+                    <figure class="review">
+
+                        <!-- REVIEW RATING -->
+
+                        <div class="stars">
+
+                            {% for star in "12345" %}
+
+                            {% if forloop.counter <= review.rating %}
+                            ★
+                            {% else %}
+                            ☆
+                            {% endif %}
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- REVIEW COMMENT -->
+
+                        <p>
+                            {{ review.comment }}
+                        </p>
+
+
+                        <!-- REVIEW AUTHOR -->
+
+                        <div class="who">
+
+                            <span class="avatar">
+
+                                {{ review.user.username|slice:":1"|upper }}
+
+                            </span>
+
+
+                            <div>
+
+                                <b>
+                                    {{ review.user.get_full_name|default:review.user.username }}
+                                </b>
+
+                                <small>
+                                    {{ review.created_at|timesince }} ago
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </figure>
+
+                    {% empty %}
+
+                    <div class="text-center py-5">
+
+                        <i
+                                class="bi bi-chat-square-text"
+                                style="font-size:36px"
+                        ></i>
+
+                        <h4 class="mt-3">
+                            No reviews yet
+                        </h4>
+
+                        <p class="text-muted">
+                            Be the first to review this product.
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RELATED PRODUCTS -->
+
+        <div
+                class="section-head"
+                style="margin-top:80px"
+        >
+
+            <div>
+
+                <span class="eyebrow">
+                    More to love
+                </span>
+
+                <h2>
+                    You may also like
+                </h2>
+
+            </div>
+
+
+            <a
+                    class="link-arrow"
+                    href="{% url 'shop' %}"
+            >
+
+                Browse all
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+
+        <!-- RELATED PRODUCTS GRID -->
+
+        <div
+                class="row g-3 g-md-4"
+                id="related-products"
+        >
+
+            {% for p in related %}
+
+            {% include "partials/_catalog_product_card.html" with p=p only %}
+
+            {% empty %}
+
+            <div class="col-12">
+
+                <p class="text-muted text-center py-4">
+                    No related products available.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- STICKY MOBILE BUY BAR -->
+
+        <div
+                class="sticky-buy"
+                id="sticky-buy"
+        >
+
+            <div>
+
+                <small
+                        class="text-muted d-block"
+                        data-bind="name"
+                >
+                    {{ product.name }}
+                </small>
+
+                <b data-bind="price">
+                    ${{ product.price }}
+                </b>
+
+            </div>
+
+
+            <button
+                    type="button"
+                    class="btn-brand ms-auto"
+                    data-add-to-cart
+                    data-product-id="{{ product.id }}"
+                    {% if not product.is_in_stock %}disabled{% endif %}
+            >
+
+                <i class="bi bi-bag-plus"></i>
+
+                <span data-bind="buy-label">{% if product.is_in_stock %}Add to bag{% else %}Sold out{% endif %}</span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

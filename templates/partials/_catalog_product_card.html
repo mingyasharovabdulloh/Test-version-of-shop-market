@@ -1,0 +1,2 @@
+{% if p.image %}{% firstof p.image.url as image_url %}{% endif %}
+{% include "partials/_product_card.html" with id=p.pk product_slug=p.slug name=p.name price=p.price image=image_url category=p.category.name stock=p.stock old_price=p.old_price rating=p.catalog_rating is_featured=p.is_featured only %}

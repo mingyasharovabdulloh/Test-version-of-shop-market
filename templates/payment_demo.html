@@ -1,0 +1,116 @@
+
+{% extends "base.html" %}
+
+{% block title %}Payment — PHLOX{% endblock %}
+
+{% block content %}
+
+<div class="container page-body">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-6">
+
+            <div class="form-panel text-center">
+
+                <div class="mb-3">
+                    <i class="bi bi-shield-lock"
+                       style="font-size:50px;color:#9b303b"></i>
+                </div>
+
+                <h3>Payment Demo</h3>
+
+                <p class="text-muted">
+                    This is a demonstration payment page.
+                </p>
+
+                <div class="bg-light rounded-3 p-3 my-4 text-start">
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Order ID</span>
+                        <b>#{{ order.id }}</b>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Customer</span>
+                        <b>{{ order.full_name }}</b>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Payment provider</span>
+                        <b>{{ order.get_provider_display }}</b>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+                        <span>Total amount</span>
+                        <strong style="color:#9b303b;font-size:22px">
+                            ${{ order.amount }}
+                        </strong>
+                    </div>
+
+                </div>
+
+                {% if order.status == "pending" %}
+
+                    <p class="small text-muted">
+                        Choose the result of your simulated payment.
+                    </p>
+
+                    <form method="post"
+                          action="{% url 'payment_demo_complete' order.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                name="decision"
+                                value="success"
+                                class="btn btn-success w-100 mb-3">
+
+                            <i class="bi bi-check-circle"></i>
+                            Simulate successful payment
+
+                        </button>
+
+                        <button type="submit"
+                                name="decision"
+                                value="cancel"
+                                class="btn btn-outline-danger w-100">
+
+                            <i class="bi bi-x-circle"></i>
+                            Cancel payment
+
+                        </button>
+
+                    </form>
+
+                {% elif order.status == "paid" %}
+
+                    <div class="alert alert-success">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Payment completed successfully!
+                    </div>
+
+                {% else %}
+
+                    <div class="alert alert-danger">
+                        Payment failed or cancelled.
+                    </div>
+
+                {% endif %}
+
+                <a href="{% url 'home' %}"
+                   class="btn-brand d-inline-block mt-3">
+                    Back to home
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

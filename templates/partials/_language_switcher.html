@@ -1,0 +1,26 @@
+{% load i18n %}
+{% get_current_language as current_language %}
+{% get_available_languages as available_languages %}
+<details class="language-switcher" data-language-switcher>
+    <summary class="language-toggle" aria-label="{% translate 'Choose language' %}: {{ current_language|upper }}">
+        <i class="bi bi-globe2" aria-hidden="true"></i>
+        <span>{{ current_language|upper }}</span>
+        <i class="bi bi-chevron-down language-chevron" aria-hidden="true"></i>
+    </summary>
+    <form class="language-menu" action="{% url 'set_language' %}" method="post" aria-label="{% translate 'Choose language' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <p class="language-heading">{% translate "Choose language" %}</p>
+        {% for code, name in available_languages %}
+        {% get_language_info for code as language %}
+        <button class="language-option" type="submit" name="language" value="{{ code }}" aria-label="{{ language.name_local|capfirst }}"{% if code == current_language %} aria-current="true"{% endif %}>
+            <span class="language-code" aria-hidden="true">{{ code|upper }}</span>
+            <span lang="{{ code }}">{{ language.name_local|capfirst }}</span>
+            {% if code == current_language %}
+            <i class="bi bi-check2" aria-hidden="true"></i>
+            <span class="visually-hidden">({% translate "Current language" %})</span>
+            {% endif %}
+        </button>
+        {% endfor %}
+    </form>
+</details>

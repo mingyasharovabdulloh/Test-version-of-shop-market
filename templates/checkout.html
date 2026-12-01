@@ -1,0 +1,404 @@
+
+{% extends "base.html" %}
+
+{% block title %}Checkout — PHLOX{% endblock %}
+
+{% block page_head %}
+{% include "partials/_page_head.html" with title="Checkout" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container page-body">
+
+    <div class="steps mb-4">
+        <div class="done"><b>✓</b> Bag</div>
+        <div class="now"><b>2</b> Details</div>
+        <div><b>3</b> Confirmation</div>
+    </div>
+
+    <form id="checkout-form"
+          class="row g-4"
+          method="post"
+          action="{% url 'checkout' %}">
+
+        {% csrf_token %}
+
+        <input type="hidden" name="cart" id="cart-json">
+
+        <div class="col-lg-7">
+
+            <!-- Billing details -->
+            <div class="form-panel">
+
+                <h3>Billing details</h3>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="lbl">First name</label>
+                        <input class="form-control"
+                               name="first"
+                               required
+                               placeholder="Your first name">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="lbl">Last name</label>
+                        <input class="form-control"
+                               name="last"
+                               required
+                               placeholder="Your last name">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="lbl">Email address</label>
+                        <input type="email"
+                               class="form-control"
+                               name="email"
+                               required
+                               placeholder="example@gmail.com">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="lbl">Phone number</label>
+                        <input type="tel"
+                               class="form-control"
+                               name="phone"
+                               placeholder="+998 90 123 45 67">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="lbl">Street address</label>
+                        <input class="form-control"
+                               name="address"
+                               required
+                               placeholder="Street and house number">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="lbl">City</label>
+                        <input class="form-control"
+                               name="city"
+                               required
+                               placeholder="Your city">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="lbl">ZIP / Postal code</label>
+                        <input class="form-control"
+                               name="zip"
+                               required
+                               placeholder="Postal code">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="lbl">Order notes (optional)</label>
+                        <textarea class="form-control"
+                                  name="notes"
+                                  rows="3"
+                                  placeholder="Delivery instructions..."></textarea>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Payment -->
+            <div class="form-panel mt-4">
+
+                <h3>Payment method</h3>
+
+                <div class="payment-options">
+
+                    <label class="payment-card">
+                        <input type="radio"
+                               name="payment"
+                               value="payme"
+                               checked>
+
+                        <div class="payment-icon payme-icon">P</div>
+
+                        <div class="payment-info">
+                            <b>Payme</b>
+                            <small>Pay securely with Payme</small>
+                        </div>
+
+                        <i class="bi bi-check-circle-fill check-icon"></i>
+                    </label>
+
+                    <label class="payment-card">
+                        <input type="radio"
+                               name="payment"
+                               value="click">
+
+                        <div class="payment-icon click-icon">
+                            <i class="bi bi-credit-card"></i>
+                        </div>
+
+                        <div class="payment-info">
+                            <b>Click</b>
+                            <small>Pay securely with Click</small>
+                        </div>
+
+                        <i class="bi bi-check-circle-fill check-icon"></i>
+                    </label>
+
+                </div>
+
+                <div class="demo-notice mt-3">
+                    <i class="bi bi-info-circle"></i>
+                    Demo mode: Payment will be simulated. No real money will be charged.
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Order summary -->
+        <div class="col-lg-5">
+
+            <div class="summary checkout-summary">
+
+                <h3>Your order</h3>
+
+                <div id="checkout-summary">
+                    <p class="text-muted">Loading cart...</p>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal</span>
+                    <b id="checkout-subtotal">$0.00</b>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Shipping</span>
+                    <b id="checkout-shipping">$0.00</b>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Discount</span>
+                    <b id="checkout-discount">$0.00</b>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="d-flex justify-content-between total-row">
+                    <span>Total</span>
+                    <strong id="checkout-total">$0.00</strong>
+                </div>
+
+                <button type="submit"
+                        class="btn-brand w-100 mt-4"
+                        id="place-order">
+
+                    <i class="bi bi-lock-fill"></i>
+                    Place order
+
+                </button>
+
+                <p class="small text-muted text-center mt-3 mb-0">
+                    <i class="bi bi-shield-check"></i>
+                    Your information is encrypted and secure.
+                </p>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<style>
+
+.payment-options {
+    display: grid;
+    gap: 12px;
+}
+
+.payment-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .2s ease;
+    position: relative;
+}
+
+.payment-card:hover {
+    border-color: #9b303b;
+}
+
+.payment-card:has(input:checked) {
+    border: 1.5px solid #9b303b;
+    background: rgba(155, 48, 59, .045);
+}
+
+.payment-card input {
+    accent-color: #9b303b;
+    width: 17px;
+    height: 17px;
+}
+
+.payment-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.payme-icon {
+    background: #e5f3ff;
+    color: #1686db;
+}
+
+.click-icon {
+    background: #fff0e8;
+    color: #e56a32;
+}
+
+.payment-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.payment-info small {
+    color: #858585;
+    font-size: 12px;
+}
+
+.check-icon {
+    margin-left: auto;
+    color: #9b303b;
+    opacity: 0;
+}
+
+.payment-card:has(input:checked) .check-icon {
+    opacity: 1;
+}
+
+.demo-notice {
+    background: #f5f5f5;
+    border-radius: 9px;
+    padding: 12px;
+    color: #666;
+    font-size: 12px;
+}
+
+.summary-divider {
+    border-top: 1px solid #e9e9e9;
+    margin: 18px 0;
+}
+
+.total-row {
+    font-size: 18px;
+}
+
+#checkout-total {
+    color: #9b303b;
+    font-size: 23px;
+}
+
+</style>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("checkout-form");
+    const cartInput = document.getElementById("cart-json");
+
+    // Cart localStorage'dan olinadi
+    let cart = [];
+
+    try {
+        cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    } catch (error) {
+        cart = [];
+    }
+
+    const summary = document.getElementById("checkout-summary");
+
+    if (!Array.isArray(cart) || cart.length === 0) {
+        summary.innerHTML = `
+            <p class="text-muted">Your cart is empty.</p>
+        `;
+
+        document.getElementById("place-order").disabled = true;
+        return;
+    }
+
+    let subtotal = 0;
+
+    summary.innerHTML = cart.map(item => {
+
+        const price = Number(item.price) || 0;
+        const qty = Number(item.qty) || 0;
+        const total = price * qty;
+
+        subtotal += total;
+
+        return `
+            <div class="d-flex justify-content-between mb-3">
+                <div>
+                    <b>${escapeHTML(item.name || "Product")}</b>
+                    <div class="small text-muted">
+                        Quantity: ${qty}
+                    </div>
+                </div>
+
+                <strong>$${total.toFixed(2)}</strong>
+            </div>
+        `;
+
+    }).join("");
+
+    const discount = subtotal * 0.10;
+    const shipping = subtotal >= 500 ? 0 : 15;
+    const total = subtotal - discount + shipping;
+
+    document.getElementById("checkout-subtotal").textContent =
+        "$" + subtotal.toFixed(2);
+
+    document.getElementById("checkout-shipping").textContent =
+        "$" + shipping.toFixed(2);
+
+    document.getElementById("checkout-discount").textContent =
+        "-$" + discount.toFixed(2);
+
+    document.getElementById("checkout-total").textContent =
+        "$" + total.toFixed(2);
+
+    form.addEventListener("submit", function (event) {
+
+        cartInput.value = JSON.stringify(cart);
+
+    });
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+});
+
+</script>
+
+{% endblock %}

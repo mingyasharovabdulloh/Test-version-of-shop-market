@@ -1,0 +1,48 @@
+{% load l10n %}
+{% with item_id=id|unlocalize %}
+{% if product_slug %}
+  {% url 'product_detail' product_slug as product_url %}
+{% else %}
+  {% url 'product' as demo_product_url %}
+  {% firstof demo_product_url|add:"?id="|add:item_id as product_url %}
+{% endif %}
+<div class="col-6 col-md-4 col-xl-3">
+  <article class="p-card reveal" data-product data-id="{% if product_slug %}product-{% endif %}{{ item_id }}"
+           data-product-url="{{ product_url }}" data-name="{{ name }}" data-price="{{ price|unlocalize }}"
+           data-image="{{ image }}" data-category="{{ category }}" data-stock="{{ stock|unlocalize }}"
+           data-rating="{% if product_slug %}{{ rating|default:'0'|floatformat:'1u' }}{% else %}{{ rating|default:'4.8'|unlocalize }}{% endif %}">
+    <div class="p-media">
+      <a href="{{ product_url }}" class="p-link{% if not image %} d-flex align-items-center justify-content-center{% endif %}" aria-label="{{ name }}">
+        {% if image %}
+          <img src="{{ image }}" alt="{{ name }}" loading="lazy">
+        {% else %}
+          <i class="bi bi-image fs-2 text-muted" aria-hidden="true"></i>
+        {% endif %}
+      </a>
+      {% if stock and stock|add:0 > 0 %}
+        {% if badge or is_featured %}<span class="p-badge">{{ badge|default:"Featured" }}</span>{% endif %}
+      {% else %}
+        <span class="p-badge p-badge-out">Sold out</span>
+      {% endif %}
+      <button type="button" class="p-wish" data-wish aria-label="Add to wishlist" aria-pressed="false"><i class="bi bi-heart"></i></button>
+      {% if stock and stock|add:0 > 0 %}
+      <button type="button" class="p-quick" data-add-to-cart><i class="bi bi-bag-plus"></i> Quick add</button>
+      {% endif %}
+    </div>
+    <div class="p-body">
+      <div class="p-cat">{{ category }}</div>
+      <h3 class="p-title"><a href="{{ product_url }}">{{ name }}</a></h3>
+      <div class="p-meta">
+        <div class="p-price">${{ price }}{% if old_price %} <s>${{ old_price }}</s>{% endif %}</div>
+        <div class="p-rate">
+          {% if rating or not product_slug %}
+            <i class="bi bi-star-fill" aria-hidden="true"></i> {{ rating|default:"4.8"|floatformat:"1" }}
+          {% else %}
+            No reviews
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </article>
+</div>
+{% endwith %}

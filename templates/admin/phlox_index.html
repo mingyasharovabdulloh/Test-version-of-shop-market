@@ -1,0 +1,16 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+{% if stats %}
+<div class="phlox-stats">
+  {% for s in stats %}
+  <a class="phlox-stat" href="{{ s.url }}">
+    <span class="phlox-stat-icon">{{ s.icon }}</span>
+    <span class="phlox-stat-value">{{ s.value }}</span>
+    <span class="phlox-stat-label">{{ s.label }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}
